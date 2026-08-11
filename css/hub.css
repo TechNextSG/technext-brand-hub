@@ -144,6 +144,8 @@ ul.plain li{margin-bottom:6px;font-size:14.6px}
   padding:5px 10px;cursor:pointer;font-family:inherit;transition:all .15s}
 .cbtn:hover{background:rgba(255,255,255,.24)}
 .cbtn.ok{background:var(--green);border-color:var(--green);color:#fff}
+/* long prompt blocks scroll rather than running for pages */
+.codewrap.tall pre{max-height:360px;overflow-y:auto}
 
 /* asset cards */
 .assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:15px;margin-top:6px}

@@ -4,11 +4,13 @@
   "use strict";
 
   /* ---------- clipboard ---------- */
-  function flash(btn, label) {
+  // `ok` controls the green success styling — a "Press Ctrl+C" fallback is not a
+  // success, so it must not look like one.
+  function flash(btn, label, ok) {
     var old = btn.getAttribute('data-label') || btn.textContent;
     btn.setAttribute('data-label', old);
     btn.textContent = label || 'Copied ✓';
-    btn.classList.add('ok');
+    if (ok !== false) btn.classList.add('ok');
     setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 1700);
   }
 
@@ -28,7 +30,10 @@
   }
 
   function copyText(text, btn) {
-    function fallback() { flash(btn, legacyCopy(text) ? 'Copied ✓' : 'Press Ctrl+C'); }
+    function fallback() {
+      var ok = legacyCopy(text);
+      flash(btn, ok ? 'Copied ✓' : 'Press Ctrl+C', ok);
+    }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { flash(btn); }, fallback);
     } else { fallback(); }

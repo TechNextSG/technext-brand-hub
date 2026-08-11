@@ -33,7 +33,9 @@
     <a href="#backgrounds">2 · Video backgrounds</a>
     <a href="#animation">3 · Animated logo</a>
     <a href="#photos">4 · Profile photos</a>
-    <a href="#warning">5 · Don't delete these</a>
+    <a href="#documents">5 · Document templates</a>
+    <a href="#prompt">6 · AI prompt</a>
+    <a href="#warning">7 · Don't delete these</a>
   </aside>
 
   <main>
@@ -263,9 +265,198 @@
       </p>
     </section>
 
-    <!-- 5 WARNING -->
+    <!-- 5 DOCUMENTS -->
+    <section id="documents">
+      <h2 class="sec-h"><span class="sec-n">5</span> Document templates</h2>
+      <p class="sec-sub">Blank formats for official and legal documents, all on the TechNext
+      letterhead with the legal entity details already in place. Take the <b>.docx</b> to fill in and
+      send; take the <b>.md</b> when you want an AI to draft it — see
+      <a href="#prompt">section 6</a>.</p>
+
+      <div class="callout">
+        <span class="ch"><span class="warn-ic">⚠</span> These are formats, not legal advice</span>
+        The contract templates give you the structure and the clause headings — the clause wording
+        itself is left as <code>[to be completed]</code> on purpose. <b>Have a qualified lawyer write
+        or review the legal content before any of these is issued or signed.</b> An
+        official-looking document with invented clauses is worse than a blank one.
+      </div>
+
+      <div class="assets">
+        <div class="acard"><div class="meta">
+          <div class="nm">Letterhead</div>
+          <div class="ds">The base page format. Start here for anything the others don't cover.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-letterhead.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-letterhead.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Formal letter</div>
+          <div class="ds">Client and third-party correspondence: cover letters, notices, confirmations.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-formal-letter.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-formal-letter.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Mutual NDA</div>
+          <div class="ds">Before confidential information moves in either direction. Both parties bound.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-nda-mutual.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-nda-mutual.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Service agreement</div>
+          <div class="ds">Master terms for an engagement. Pair with a Statement of Work per project.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-service-agreement.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-service-agreement.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Statement of Work</div>
+          <div class="ds">Scope, out-of-scope, deliverables, milestones, dependencies and fees.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-statement-of-work.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-statement-of-work.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Quotation</div>
+          <div class="ds">A priced offer with an expiry date. Not an invoice and not a contract.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-quotation.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-quotation.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Invoice</div>
+          <div class="ds">A request for payment against work already agreed or delivered.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-invoice.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-invoice.md" download>.md for AI</a>
+        </div></div>
+        <div class="acard"><div class="meta">
+          <div class="nm">Memorandum of Understanding</div>
+          <div class="ds">Records an intent to work together before a binding contract exists.</div>
+          <div class="sp">DOCX + MD</div>
+          <a class="btn btn-primary" href="docs/technext-mou.docx" download>Download .docx</a>
+          <a class="btn btn-ghost btn-sm" href="docs/technext-mou.md" download>.md for AI</a>
+        </div></div>
+      </div>
+
+      <div class="callout amber">
+        <span class="ch"><span class="warn-ic">⚠</span> The invoice template has no bank details</span>
+        Account name, number and SWIFT are left as placeholders — real account numbers should not sit
+        in a shared public page. Fill them from your own records, and keep completed invoices off
+        anything public.
+      </div>
+
+      <h3 class="sub">The document format</h3>
+      <p>Every template is built to the same spec. If you make a new document by hand, match this.</p>
+      <div class="scroll-x">
+        <table class="tbl">
+          <thead><tr><th>Element</th><th>Spec</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Page</td><td>A4 portrait, 25&nbsp;mm margins all round</td></tr>
+            <tr><td class="k">Typeface</td><td>Arial throughout — body 10.5&nbsp;pt, 1.15 line spacing
+              <span class="sm">Arial rather than Inter, so the file renders identically on any machine.</span></td></tr>
+            <tr><td class="k">Header</td><td>Wide TechNext logo, left aligned, 38&nbsp;mm wide</td></tr>
+            <tr><td class="k">Footer</td><td>TechNext Pte. Ltd. · UEN 202699888G · registered address</td></tr>
+            <tr><td class="k">Entity block</td><td>Top of page one: legal name, address, UEN, then a brand-blue rule</td></tr>
+            <tr><td class="k">Document title</td><td>15&nbsp;pt bold, ALL CAPS, brand blue <code>#3167CA</code></td></tr>
+            <tr><td class="k">Section headings</td><td>10&nbsp;pt bold, ALL CAPS, letterspaced, brand blue</td></tr>
+            <tr><td class="k">Tables</td><td>Header row shaded <code>#EAF0FB</code>, horizontal rules only</td></tr>
+            <tr><td class="k">Placeholders</td><td><code>[Square Brackets]</code> — the same convention as the decks</td></tr>
+            <tr><td class="k">Signature block</td><td>Two columns, TechNext on the left, counterparty on the right</td></tr>
+            <tr><td class="k">Currency</td><td>SGD, written as <code>[0.00]</code></td></tr>
+            <tr><td class="k">Reference numbers</td><td><code>TN-&lt;TYPE&gt;-YYYY-NNN</code> — Q, INV, SA, SOW</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 AI PROMPT -->
+    <section id="prompt">
+      <h2 class="sec-h"><span class="sec-n">6</span> AI prompt</h2>
+      <p class="sec-sub">Paste this into any AI before asking it to draft a document. It pins the
+      format so what comes back is already a TechNext document rather than something you have to
+      reformat.</p>
+
+      <div class="callout blue">
+        <span class="ch">How to use it</span>
+        Copy the block, paste it into the AI, replace the two bracketed lines at the bottom — the
+        document type and whatever facts you actually have — and send. Then check the output against
+        <a href="company.html#claims">approved claims</a> before it leaves the building.
+      </div>
+
+      <div class="codewrap tall">
+<pre><code>You are producing an official document for TechNext Pte. Ltd. Follow this
+specification exactly. It is absolute — do not redesign, restyle, reorder or
+"improve" any part of it.
+
+ENTITY BLOCK — reproduce verbatim at the top of every document:
+  TechNext Pte. Ltd.
+  261 Waterloo Street #03-36, Singapore 180261
+  UEN 202699888G
+
+STRUCTURE — this order, no other:
+  1. Entity block
+  2. Horizontal rule
+  3. Document title, ALL CAPS, on its own line
+  4. Metadata fields, "Label: value", one per line
+  5. Body sections — heading in ALL CAPS, then content
+  6. SIGNED block as a two-column table (omit for invoices)
+  7. Horizontal rule
+  8. Footer: TechNext Pte. Ltd.  ·  UEN 202699888G  ·  261 Waterloo Street
+     #03-36, Singapore 180261
+
+RULES:
+  - Placeholders are [Square Brackets]. NEVER invent a value for one. If you
+    do not have a fact, leave the placeholder in place.
+  - Currency is SGD. Amounts as [0.00]. Dates as [DD Month YYYY], never
+    numeric-only.
+  - Reference numbers: TN-&lt;TYPE&gt;-YYYY-NNN — Q quotation, INV invoice,
+    SA service agreement, SOW statement of work.
+  - Legal clauses: output the heading and "[to be completed]". Do NOT draft
+    legal wording; it must be written or reviewed by qualified counsel.
+  - NEVER claim ISO 27001 certification. The only permitted wording is
+    "ISO 27001 (in progress)".
+  - Never state a founding year or a total project count — no agreed figures
+    exist.
+  - Brand colour #3167CA. Body typeface Arial. Introduce no other colours or
+    fonts.
+  - British English. Output plain Markdown, the document only — no preamble,
+    no explanation, no closing commentary.
+
+DOCUMENT TYPE: [letterhead | formal letter | NDA | service agreement |
+               statement of work | quotation | invoice | MOU]
+
+FACTS I HAVE:
+[paste what you know — client legal name, registration number, address,
+ scope, amounts, dates]</code></pre>
+        <button class="cbtn">Copy</button>
+      </div>
+
+      <h3 class="sub">Why it's worded so rigidly</h3>
+      <div class="qs">
+        <div class="qs-card hi"><div class="n">1</div><h4>It refuses to invent facts</h4>
+          <p>Left to itself an AI will happily fill in a plausible registration number or fee.
+          The prompt forces it to leave the placeholder instead.</p></div>
+        <div class="qs-card hi"><div class="n">2</div><h4>It blocks the ISO 27001 claim</h4>
+          <p>The single most costly error available to us. The prompt hard-codes the only
+          permitted wording, so it can't leak into a tender.</p></div>
+        <div class="qs-card"><div class="n">3</div><h4>It won't draft legal clauses</h4>
+          <p>Confident-sounding contract wording from an AI is a liability. Headings only.</p></div>
+        <div class="qs-card"><div class="n">4</div><h4>It suppresses the chat voice</h4>
+          <p>No "Certainly! Here's your document…" preamble to delete before you can use it.</p></div>
+      </div>
+
+      <div class="callout">
+        <span class="ch"><span class="warn-ic">⚠</span> Still read what it gives you</span>
+        The prompt controls the format, not the truth of the content. Every number, name and date in
+        the output is your responsibility.
+      </div>
+    </section>
+
+    <!-- 7 WARNING -->
     <section id="warning">
-      <h2 class="sec-h"><span class="sec-n">5</span> Don't delete these folders</h2>
+      <h2 class="sec-h"><span class="sec-n">7</span> Don't delete these folders</h2>
       <p class="sec-sub">One piece of housekeeping that has already broken things once.</p>
       <div class="callout">
         <span class="ch"><span class="warn-ic">⚠</span> Never move or delete <code>sig/</code> or <code>backgrounds/</code></span>
