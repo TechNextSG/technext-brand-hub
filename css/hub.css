@@ -225,6 +225,23 @@ ul.plain li{margin-bottom:6px;font-size:14.6px}
 .wc{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:8px;
   font-family:'JetBrains Mono',monospace}
 
+/* people cards (team page) */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:15px;margin-top:6px}
+.pcard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px 16px;
+  display:flex;flex-direction:column}
+.pcard .av{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:800;margin-bottom:12px}
+.pcard .nm{font-size:15.4px;font-weight:800;color:var(--ink);line-height:1.3}
+.pcard .rl{font-size:12.8px;color:var(--muted);font-weight:600;margin-bottom:13px;line-height:1.45}
+.pcard dl{display:grid;grid-template-columns:74px 1fr;gap:6px 10px;font-size:13px;margin-bottom:12px}
+.pcard dt{color:var(--muted);font-weight:800;font-size:10.5px;letter-spacing:.05em;
+  text-transform:uppercase;padding-top:3px}
+.pcard dd{overflow-wrap:anywhere}
+.pcard dd a{font-family:'JetBrains Mono',monospace;font-size:12.1px}
+.pcard .nt{font-size:12.7px;color:var(--muted);line-height:1.5;margin-bottom:13px;flex:1}
+.pcard .pact{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.pcard .pact .btn{flex:1;justify-content:center}
+
 /* footer */
 footer{border-top:1px solid var(--line);background:var(--bg-alt);padding:30px;
   font-size:13px;color:var(--muted)}
@@ -242,9 +259,10 @@ footer b{color:var(--ink)}
   .nav-cats{gap:1px}
   .nav-cats a{padding:6px 9px;font-size:12.4px}
   .assets{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr}
 }
 @media print{
-  #top-nav,.toc,.nav-actions,.cbtn,.cbtn2,.finder-bar,.acard .btn{display:none}
+  #top-nav,.toc,.nav-actions,.cbtn,.cbtn2,.finder-bar,.acard .btn,.pcard .pact{display:none}
   .wrap{grid-template-columns:1fr;padding:0}
   body{font-size:10.5pt}
   section{break-inside:avoid;padding:20px 0}

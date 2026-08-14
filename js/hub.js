@@ -55,6 +55,16 @@
     });
   });
 
+  // people cards — the hidden .cblock holds the exact text to lift, so the
+  // clipboard can't drift from what the card displays.
+  document.querySelectorAll('.pcard .cbtn2').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.pcard');
+      var block = card && card.querySelector('.cblock');
+      if (block) copyText(block.textContent.trim(), btn);
+    });
+  });
+
   /* ---------- colour swatches ---------- */
   document.querySelectorAll('.sw .chip-c').forEach(function (chip) {
     chip.addEventListener('click', function () {
