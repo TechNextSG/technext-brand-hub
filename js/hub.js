@@ -70,15 +70,10 @@
      from what the page shows. The block is displayed with white-space:pre-line,
      which means each source line is one message line — so trimming per line
      removes the HTML indentation without touching the message's own breaks. */
-  var youField = document.getElementById('sc-you');
-
   function blockText(el) {
-    var t = el.textContent.replace(/\r/g, '').split('\n')
+    return el.textContent.replace(/\r/g, '').split('\n')
       .map(function (l) { return l.trim(); }).join('\n')
       .replace(/\n{3,}/g, '\n\n').trim();
-    var name = youField ? youField.value.trim() : '';
-    if (name) t = t.replace(/\{you\}/g, name);
-    return t;
   }
 
   document.querySelectorAll('.sc .scopy').forEach(function (btn) {
@@ -96,55 +91,6 @@
       if (st) copyText(blockText(st), btn);
     });
   });
-
-  if (youField) {
-    try { youField.value = localStorage.getItem('technext-hub-you') || ''; } catch (e) { /* private mode */ }
-    youField.addEventListener('input', function () {
-      try { localStorage.setItem('technext-hub-you', youField.value.trim()); } catch (e) { /* ignore */ }
-    });
-  }
-
-  var scInput = document.getElementById('sc-search');
-  var scCards = [].slice.call(document.querySelectorAll('.sc'));
-  if (scCards.length) {
-    var scCount = document.getElementById('sc-count');
-    var scHay = scCards.map(function (c) { return c.textContent.toLowerCase(); });
-    var scFilter = 'all';
-
-    function scApply() {
-      var q = scInput ? scInput.value.trim().toLowerCase() : '';
-      var shown = 0;
-      scCards.forEach(function (c, i) {
-        var okCat = scFilter === 'all' || c.getAttribute('data-cat') === scFilter;
-        var vis = okCat && (!q || scHay[i].indexOf(q) > -1);
-        c.classList.toggle('hid', !vis);
-        if (vis) shown++;
-      });
-      // Hide a stage entirely when the filter empties it, so no orphan heading
-      // is left sitting above nothing.
-      document.querySelectorAll('main section').forEach(function (s) {
-        var inSec = [].slice.call(s.querySelectorAll('.sc'));
-        if (!inSec.length) return;
-        s.classList.toggle('hid', !inSec.some(function (c) { return !c.classList.contains('hid'); }));
-      });
-      if (scCount) {
-        scCount.textContent = shown === scCards.length
-          ? scCards.length + ' scripts'
-          : shown + ' of ' + scCards.length + ' scripts' + (shown ? '' : ' — nothing matches, try a shorter word');
-      }
-    }
-
-    if (scInput) scInput.addEventListener('input', scApply);
-    document.querySelectorAll('.schips .schip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        document.querySelectorAll('.schips .schip').forEach(function (x) { x.classList.remove('on'); });
-        b.classList.add('on');
-        scFilter = b.getAttribute('data-f') || 'all';
-        scApply();
-      });
-    });
-    scApply();
-  }
 
   /* ---------- colour swatches ---------- */
   document.querySelectorAll('.sw .chip-c').forEach(function (chip) {
