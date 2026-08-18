@@ -242,6 +242,60 @@ ul.plain li{margin-bottom:6px;font-size:14.6px}
 .pcard .pact{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
 .pcard .pact .btn{flex:1;justify-content:center}
 
+/* client scripts (scripts.html) ------------------------------------------------
+   <v> marks a blank the sender must fill in. It stays an inline element so the
+   message block still reflows, and its braces are part of the copied text. */
+v{font-family:'JetBrains Mono',monospace;font-size:.88em;font-weight:600;font-style:normal;
+  color:var(--brand-dark);background:var(--brand-light);border-radius:4px;padding:1px 4px}
+
+.sc-tools{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin-top:6px}
+.sc-bar{display:flex;flex-direction:column;gap:11px;padding:15px 18px;background:var(--bg-alt);
+  border-bottom:1px solid var(--line)}
+.sc-bar input{border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;
+  font-family:inherit;font-size:14px;color:var(--ink);background:#fff;width:100%}
+.sc-bar input:focus{outline:none;border-color:var(--brand)}
+.schips{display:flex;gap:6px;flex-wrap:wrap}
+.schip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;
+  font-size:12.3px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--body);transition:all .15s}
+.schip:hover{border-color:var(--brand)}
+.schip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sc-row{display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line)}
+.sc-row label{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);flex:none}
+.sc-row input{border:1.5px solid var(--line);border-radius:9px;padding:7px 12px;font-family:inherit;
+  font-size:13.5px;color:var(--ink);width:180px}
+.sc-row input:focus{outline:none;border-color:var(--brand)}
+.sc-note{font-size:12.3px;color:var(--muted);flex:1;min-width:210px}
+.sc-count{padding:9px 18px;font-size:12.5px;font-weight:600;color:var(--muted)}
+
+.sc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 20px 18px;margin-bottom:13px}
+.sc-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-t h4{font-size:15.4px;font-weight:800;flex:1;min-width:170px;line-height:1.35}
+.chp{font-size:10.2px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:20px;padding:4px 10px;white-space:nowrap;flex:none}
+.chp.wa{background:var(--green-light);color:var(--green)}
+.chp.em{background:var(--brand-light);color:var(--brand-dark)}
+.chp.li{background:#E7F1FA;color:#08558F}
+.chp.any{background:var(--bg-alt);color:var(--muted);border:1px solid var(--line)}
+.scopy,.sbtn{background:#fff;color:var(--brand);border:1.5px solid var(--line);border-radius:8px;
+  font-size:11.5px;font-weight:700;padding:6px 13px;cursor:pointer;font-family:inherit;
+  transition:all .15s;white-space:nowrap;flex:none}
+.scopy:hover,.sbtn:hover{border-color:var(--brand);background:var(--brand-light)}
+.scopy.ok,.sbtn.ok{background:var(--green);border-color:var(--green);color:#fff}
+.wh{font-size:12.9px;color:var(--muted);line-height:1.52;margin-top:5px;max-width:62em}
+.subj{display:flex;align-items:center;gap:9px;margin-top:13px;padding:8px 11px;
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:9px;flex-wrap:wrap}
+.subj .sl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);flex:none}
+.subj .st{font-size:13.5px;font-weight:700;color:var(--ink);flex:1;min-width:150px}
+/* pre-line keeps the message's own line breaks while letting source indentation
+   collapse, so the HTML stays readable and the copy stays exact. */
+.sc .body{white-space:pre-line;margin-top:12px;padding:15px 17px;border-radius:11px;
+  background:#FCFCFD;border:1px solid var(--line);font-size:14.4px;line-height:1.62;
+  color:var(--ink);max-width:62em}
+.sc.hid,section.hid{display:none}
+
 /* footer */
 footer{border-top:1px solid var(--line);background:var(--bg-alt);padding:30px;
   font-size:13px;color:var(--muted)}
@@ -260,9 +314,14 @@ footer b{color:var(--ink)}
   .nav-cats a{padding:6px 9px;font-size:12.4px}
   .assets{grid-template-columns:1fr}
   .people{grid-template-columns:1fr}
+  .sc{padding:15px 15px 16px}
+  .sc .body{padding:13px 14px;font-size:14px}
+  .sc-t h4{min-width:100%}
 }
 @media print{
-  #top-nav,.toc,.nav-actions,.cbtn,.cbtn2,.finder-bar,.acard .btn,.pcard .pact{display:none}
+  #top-nav,.toc,.nav-actions,.cbtn,.cbtn2,.finder-bar,.acard .btn,.pcard .pact,
+  .scopy,.sbtn,.sc-tools{display:none}
+  .sc{break-inside:avoid;border-color:#ccc}
   .wrap{grid-template-columns:1fr;padding:0}
   body{font-size:10.5pt}
   section{break-inside:avoid;padding:20px 0}
